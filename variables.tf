@@ -11,6 +11,10 @@ Optional:
     - region
     - source_db_cluster_identifier
     - storage_encrypted
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +26,11 @@ EOT
     region                       = optional(string)
     source_db_cluster_identifier = optional(string)
     storage_encrypted            = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
